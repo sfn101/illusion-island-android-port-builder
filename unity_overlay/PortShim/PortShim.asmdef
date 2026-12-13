@@ -1,0 +1,5 @@
+{
+    "name": "PortShim",
+    "references": ["Unity.InputSystem", "AK.Wwise.Unity.API", "UnityEngine.UI"],
+    "autoReferenced": true
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "Game builds this tool supports (facts only: store, version, fingerprint of <Game>_Data/globalgamemanagers). Add a row only after a full port of that build is verified.",
+  "games": [
+    {"name": "Disney Illusion Island", "store": "GOG", "version": "1.3.1",
+     "globalgamemanagers_sha1": "b7e85373aa1fd333447cfb02f9f412373d1b591d",
+     "unity": "2021.3.44f1", "wwise": "2021.1.6.7774", "verified": "RG505 + MuMu, 2026-12-12"}
+  ]
+}

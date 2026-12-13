@@ -1,0 +1,9 @@
+<!-- Keep every type in the game's assemblies: scenes/prefabs reference MonoBehaviours by name, and the game
+     uses reflection (Newtonsoft.Json, BehaviorDesigner, Wwise callbacks). build_android.py adds one
+     <assembly fullname="..." preserve="all"/> per game assembly found in the user's install. -->
+<linker>
+  <assembly fullname="UnityEngine.CoreModule" preserve="all"/>
+  <!-- our shims: PortActivity calls SavesBridge methods by name (UnitySendMessage), which stripping cannot see -->
+  <assembly fullname="PortShim" preserve="all"/>
+  <!--GAME_ASSEMBLIES-->
+</linker>

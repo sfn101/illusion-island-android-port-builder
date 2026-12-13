@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Android Port Builder for Disney Illusion Island</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Our own art only (gui/web/art, made for this tool): no game images, logos or music. -->
+<div class="sky"><div class="sparkles"></div></div>
+
+<div class="stage" id="stage">
+<div class="frameimg"><i></i><i></i><i></i></div>
+<img class="mascot" id="mascot" src="art/mascot_wave.png" alt="">
+<main class="window">
+  <header class="banner"><img src="art/title.png" alt="Illusion Island Android Port Builder">
+    <small>for <b>Disney Illusion Island</b> (PC) only · unofficial fan tool</small></header>
+  <nav class="steps" id="steps"></nav>
+
+  <section class="page" data-page="welcome" data-title="Welcome" data-icon="envelope">
+    <div class="scene"><img src="art/header.jpg" alt=""><span>Play your Disney Illusion Island on Android!</span></div>
+    <p>Turns <b>your own</b> installed copy of <b>Disney Illusion Island</b> for PC (version 1.3.1) into an Android
+       version for handhelds and phones. <b>This one game only</b>. Your game folder is only read, never changed.</p>
+    <h3>What it needs, and why</h3>
+    <ul class="why">
+      <li><b>Helper tools</b> (shader converter, video encoder, ...): downloaded by the tool itself.</li>
+      <li><b>Unity 2021.3.44f1</b> with Android support: the exact version the game was made with. Free account.</li>
+      <li><b>Wwise 2021.1.6</b> for Android: the game's sound engine, exact version or no sound. Free account.</li>
+      <li><b>Your Disney Illusion Island folder</b> (the installed PC game).</li>
+      <li class="note">Everything stays in the tool's own folder. Please do not share the game files you build.</li>
+    </ul>
+  </section>
+
+  <section class="page" data-page="tools" data-icon="toolbox" data-title="Tools">
+    <h2>Helper tools</h2>
+    <p>The tool downloads these by itself (about 1 GB), into its own folder: .NET, the shader converter, the code
+       decompiler, the video encoder and its Python packages. Each one is checked after download.</p>
+    <ul class="checks" id="toolChecks"></ul>
+    <div class="actions"><button data-run="setup">Get / check tools</button></div>
+  </section>
+
+  <section class="page" data-page="unity" data-icon="cube" data-title="Unity">
+    <h2>Unity 2021.3.44f1 + Android</h2>
+    <ol>
+      <li>Install <b>Unity Hub</b> from <a class="link" href="https://unity.com/download">unity.com/download</a>, open it and <b>sign in</b>
+          (a free account is fine).</li>
+      <li>In Unity Hub: <b>Installs → Install Editor → Archive</b>, find <b>2021.3.44f1</b>
+          (or open <a class="link" href="https://unity.com/releases/editor/whats-new/2021.3.44">unity.com/releases/editor/whats-new/2021.3.44</a> and use “Install with Hub”).</li>
+      <li>In the module list tick <b>Android Build Support</b> with <b>OpenJDK</b> and <b>Android SDK &amp; NDK Tools</b>.</li>
+      <li>Activate the free licence: Hub → <b>Preferences → Licenses → Add → Get a free personal license</b>.</li>
+    </ol>
+    <label>Unity.exe <div class="row"><input id="unity" spellcheck="false"><button data-pick="unity">Browse…</button></div></label>
+    <ul class="checks" id="unityCheck"></ul>
+    <div class="actions"><button data-run="setup">Check</button></div>
+  </section>
+
+  <section class="page" data-page="wwise" data-icon="music" data-title="Wwise">
+    <h2>Wwise 2021.1.6 for Android</h2>
+    <ol>
+      <li>Get the <b>Audiokinetic Launcher</b> from <a class="link" href="https://www.audiokinetic.com/en/download/">audiokinetic.com/download</a>, install it and
+          <b>sign in</b> (a free account is fine).</li>
+      <li>In the Launcher click <b>Unity</b>, find the project <b>IllusionIsland_Audio</b> and click its <b>Integrate</b>.</li>
+      <li>Switch the version list from <b>Latest</b> to <b>All</b>, then pick <b>2021.1</b> → <b>2021.1.6.7774</b>.</li>
+      <li>Under Deployment Platforms tick <b>Android</b>. If it says the SDK is missing, install the same version.
+          Leave the rest as it is.</li>
+      <li>Click <b>Integrate</b>, confirm, wait until it finishes, then press <b>Check</b> below.</li>
+    </ol>
+    <p class="hint">Says <b>Integrate using offline files</b>? Signed in on the site, click <a class="link"
+       href="https://www.audiokinetic.com/en/account/subscriptions">Open Audiokinetic Launcher</a>, or <b>Download</b> them (top) and pick that folder.</p>
+    <label>Wwise Unity project <div class="row"><input id="wwise" spellcheck="false"><button data-pick="wwise">Browse…</button></div></label>
+    <ul class="checks" id="wwiseCheck"></ul>
+    <div class="actions"><button data-run="setup">Check</button></div>
+  </section>
+
+  <section class="page" data-page="game" data-icon="folder" data-title="Game">
+    <h2>Your Disney Illusion Island</h2>
+    <p>Pick the folder where Disney Illusion Island for PC is installed: the one with the game's <b>.exe</b> in it.
+       The tool only reads it.</p>
+    <label>Game folder <div class="row"><input id="game" spellcheck="false"><button data-pick="game">Browse…</button></div></label>
+    <div class="card" id="gameInfo"></div>
+      </section>
+
+  <section class="page" data-page="options" data-icon="gear" data-title="Options">
+    <h2>Options</h2>
+    <div class="grid">
+      <fieldset><legend>Screen</legend>
+        <label class="opt"><input type="radio" name="res" value="rg505" checked> <b>RG505</b> <small>960×544, smallest</small></label>
+        <label class="opt"><input type="radio" name="res" value="hd"> <b>HD</b> <small>1280×720</small></label>
+        <label class="opt"><input type="radio" name="res" value="fhd"> <b>Full HD</b> <small>1920×1080, biggest</small></label>
+        <p class="hint">Sets the size of the cutscene videos. Pick your device's screen.</p>
+      </fieldset>
+      <fieldset><legend>Voice languages</legend>
+        <div id="langs"></div>
+        <p class="hint">Each language adds size. The first one you tick is the default.</p>
+      </fieldset>
+      <fieldset><legend>Package</legend>
+        <label class="opt"><input type="radio" name="pkg" value="apk"> <b>One APK</b> <small id="apkNote">only if the game fits in 2 GB</small></label>
+        <label class="opt"><input type="radio" name="pkg" value="obb"> <b>APK + data folder</b> <small>data goes in Android/obb</small></label>
+        <label class="opt"><input type="radio" name="pkg" value="sai" checked> <b>.apks for SAI</b> <small>one file, installed with the free SAI app</small></label>
+      </fieldset>
+      <fieldset><legend>Extras</legend>
+        <label class="opt"><input type="checkbox" id="debug"> <b>Testing tools</b> <small>logs and dev helpers; leave off to play</small></label>
+        <label class="opt"><input type="checkbox" id="useSave"> <b>Built-in save</b> <small>one of your saves goes into an empty slot on first launch</small></label>
+        <div id="saveBox" hidden>
+          <div class="row"><input id="save" placeholder="a save .zip, or a save folder" spellcheck="false"><button data-pick="save">Browse…</button></div>
+          <label class="opt">Slot <select id="slot"><option value="">first with a save</option><option>A</option><option>B</option><option>C</option></select></label>
+          <p class="hint">PC saves are in <code>%USERPROFILE%\AppData\LocalLow\Disney\Disney Illusion Island</code>. Never overwrites a save on the device.</p>
+        </div>
+      </fieldset>
+    </div>
+      </section>
+
+  <section class="page" data-page="build" data-icon="hammer" data-title="Build">
+    <h2>Build</h2>
+    <p id="buildSummary"></p>
+    <p class="hint">The first build takes a long time (an hour or more): the game's code, art, sound and videos are all
+       converted. Later builds reuse what is already done.</p>
+    <div class="phases" id="phases"></div>
+    <div class="progress" id="progress" hidden><i></i><span></span></div>
+    <div class="actions"><button class="big gold" data-run="build">Build</button></div>
+    <div class="card done" id="buildDone" hidden></div>
+  </section>
+
+  <section class="page" data-page="install" data-icon="console" data-title="Install">
+    <h2>Install on your device</h2>
+    <label>Package <select id="pkgDir"></select></label>
+    <pre class="howto" id="howto"></pre>
+    <div class="actions"><button data-open class="ghost">Show folder</button></div>
+    <h3>Or let the tool install it (adb)</h3>
+    <p>No root needed. On the device: <b>Settings → About → tap “Build number” 7 times</b>, then in <b>Developer
+       options</b> turn on <b>USB debugging</b> (cable) or <b>Wireless debugging</b> (Wi-Fi, Android 11+).</p>
+    <div class="grid two">
+      <fieldset><legend>USB</legend><p class="hint">Plug the device in and allow the computer when it asks.</p>
+        <button data-install="usb">Install over USB</button></fieldset>
+      <fieldset><legend><img class="ico" src="art/icon_key.png" alt="">Wi-Fi</legend>
+        <label>Device IP (Wireless debugging screen) <input id="wifi" placeholder="192.168.1.20"></label>
+        <details><summary>First time? Pair it</summary>
+          <p class="hint">Wireless debugging → <b>Pair device with pairing code</b>: type the IP:port and code it shows.</p>
+          <label>Pairing IP:port <input id="pair" placeholder="192.168.1.20:37123"></label>
+          <label>Code <input id="code" placeholder="123456"></label>
+        </details>
+        <button data-install="wifi">Install over Wi-Fi</button></fieldset>
+    </div>
+    <h3>Debugging</h3>
+    <div class="actions"><button class="ghost" data-devpanel>Open dev panel</button></div>
+    <p class="hint">For troubleshooting a build on your device, not needed to play. It shows the game's live log, starts
+       and stops the game, takes screenshots and, in builds made with <b>Testing tools</b> on, runs the game's own debug
+       commands (warps, cheats). The device must be connected over adb (USB or Wi-Fi, above).</p>
+  </section>
+
+  <footer class="console" id="console" hidden><pre id="log"></pre></footer>
+  <footer class="navbar"><button class="back" id="back">‹ Back</button><button class="gold" id="next">Next ›</button></footer>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

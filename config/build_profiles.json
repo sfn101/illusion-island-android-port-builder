@@ -1,0 +1,120 @@
+{
+  "_comment": "Applied by unity_overlay/Editor/PortBuildPipeline.cs (Milestone 3/4). Values are starting points to tune on hardware. target_resolution drives texture downscaling and video re-encode size; build_android.py --resolution WxH overrides it. Videos: re-encoded to target height, max compression that still plays (keep the source frame rate so cutscene timing/audio sync holds).",
+  "default_profile": "rg505_4gb_low",
+  "profiles": {
+    "rg505_4gb_low": {
+      "description": "Baseline: RG505 (Unisoc T618, Mali-G52 MC2, 4 GB, Android 12, 960x544)",
+      "min_sdk": 31,
+      "target_sdk": 33,
+      "architecture": "ARM64",
+      "scripting_backend": "IL2CPP",
+      "graphics_apis": [
+        "OpenGLES3"
+      ],
+      "texture_compression": "ASTC",
+      "astc_block_default": "ASTC_6x6",
+      "astc_block_large_atlases": "ASTC_8x8",
+      "max_texture_size": 2048,
+      "bundle_variant": "fhd",
+      "drop_bundle_variants": [
+        "uhd"
+      ],
+      "render_scale": 0.75,
+      "target_resolution": [
+        960,
+        544
+      ],
+      "target_fps": 60,
+      "msaa": 1,
+      "hdr": false,
+      "post_processing": false,
+      "shadows": false,
+      "wwise_streaming": true,
+      "video_max_height": 544,
+      "il2cpp_code_generation": "OptimizeSize",
+      "managed_stripping": "Low",
+      "video_codec": "hevc",
+      "video_codec_fallback": "h264",
+      "video_crf": 30,
+      "video_audio_kbps": 96,
+      "voice_language": "English(en)",
+      "diagnostics": true
+    },
+    "mid_tier": {
+      "description": "6-8 GB devices, Mali-G57/G68 / Adreno 6xx",
+      "min_sdk": 31,
+      "target_sdk": 33,
+      "architecture": "ARM64",
+      "scripting_backend": "IL2CPP",
+      "graphics_apis": [
+        "OpenGLES3"
+      ],
+      "texture_compression": "ASTC",
+      "astc_block_default": "ASTC_6x6",
+      "astc_block_large_atlases": "ASTC_6x6",
+      "max_texture_size": 4096,
+      "bundle_variant": "fhd",
+      "drop_bundle_variants": [
+        "uhd"
+      ],
+      "render_scale": 1.0,
+      "target_resolution": [
+        1920,
+        1080
+      ],
+      "target_fps": 60,
+      "msaa": 1,
+      "hdr": false,
+      "post_processing": true,
+      "shadows": false,
+      "wwise_streaming": true,
+      "video_max_height": 1080,
+      "il2cpp_code_generation": "OptimizeSpeed",
+      "managed_stripping": "Low",
+      "video_codec": "hevc",
+      "video_codec_fallback": "h264",
+      "video_crf": 26,
+      "video_audio_kbps": 96,
+      "voice_language": "English(en)",
+      "diagnostics": true
+    },
+    "high_tier": {
+      "description": "8 GB+ flagship (Adreno 7xx / Immortalis)",
+      "min_sdk": 31,
+      "target_sdk": 34,
+      "architecture": "ARM64",
+      "scripting_backend": "IL2CPP",
+      "graphics_apis": [
+        "OpenGLES3"
+      ],
+      "texture_compression": "ASTC",
+      "astc_block_default": "ASTC_4x4",
+      "astc_block_large_atlases": "ASTC_6x6",
+      "max_texture_size": 4096,
+      "bundle_variant": "uhd",
+      "drop_bundle_variants": [
+        "fhd"
+      ],
+      "render_scale": 1.0,
+      "target_resolution": [
+        2560,
+        1440
+      ],
+      "target_fps": 60,
+      "msaa": 2,
+      "hdr": true,
+      "post_processing": true,
+      "shadows": false,
+      "wwise_streaming": true,
+      "video_max_height": 1080,
+      "il2cpp_code_generation": "OptimizeSpeed",
+      "managed_stripping": "Low",
+      "video_codec": "hevc",
+      "video_codec_fallback": "h264",
+      "video_crf": 26,
+      "video_audio_kbps": 96,
+      "voice_language": "English(en)",
+      "diagnostics": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Everything game-derived lives here and must never be committed
+out/
+# Belt and braces: game file types
+*.bundle
+*.bnk
+*.wem
+*.mp4
+*.assets
+*.resS
+*.apk
+*.aab
+*.obb
+*.so
+*.dll
+!unity_overlay/**/*.dll.meta
+__pycache__/
+
+# Private research (future-game lists, notes): not part of the tool or its release
+research/
+
+# Build output of tools/port-surgery
+bin/
+obj/
+# Local working files of the developer (AI assistant instructions, milestone plan): not part of the tool
+CLAUDE.md
+SPEC.md
+.claude/
