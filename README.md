@@ -100,7 +100,8 @@ programs it needs by itself (about 1 GB).
 
 This is the easy way, for people who just want to make the game.
 
-1. Go to the [**Releases**](../../releases) page and download **`Port Builder.exe`** from the latest release.
+1. Go to the [**Releases**](../../releases) page and download **`Port.Builder.exe`** from the latest release
+   (GitHub puts a dot in place of the space; you can rename it to `Port Builder.exe`, either name works).
 2. Make a new, empty folder for it, on a drive with about 40 GB free (for example `D:\Port Builder`), and put the
    exe there.
 3. Double-click **`Port Builder.exe`**.
